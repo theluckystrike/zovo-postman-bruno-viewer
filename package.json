@@ -1,0 +1,287 @@
+{
+  "name": "zovo-postman-bruno-viewer",
+  "displayName": "Postman & Bruno Collection",
+  "description": "Inspect .postman_collection.json, .postman_environment.json, .bru and bruno.json API collections offline in VS Code: endpoints, auth matrix and secret audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-postman-bruno-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-postman-bruno-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-postman-bruno-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "postman",
+    "bruno",
+    "bru",
+    "insomnia",
+    "api-collection",
+    "rest",
+    "auth",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-postbruno.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-postbruno.viewer",
+        "displayName": "Postman & Bruno Collection",
+        "selector": [
+          { "filenamePattern": "*.postman_collection.json" },
+          { "filenamePattern": "*.postman_environment.json" },
+          { "filenamePattern": "bruno.json" },
+          { "filenamePattern": "*.bru" },
+          { "filenamePattern": "insomnia*.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPostbruno.openWith",
+        "title": "Open in Postman & Bruno Collection",
+        "category": "Postman & Bruno Collection",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "zovoPostbruno.openSample",
+        "title": "Open the Sample Postman Collection",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.openWalkthrough",
+        "title": "Get Started",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.auditApiCollection",
+        "title": "Audit API collection security (Pro, 1 free try)",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.diffApiCollections",
+        "title": "Compare two API collections (Pro, 1 free try)",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.exportApiInventory",
+        "title": "Export API inventory and cURL (Pro, 1 free try)",
+        "category": "Postman & Bruno Collection"
+      },
+      {
+        "command": "zovoPostbruno.zovoPro.auditApiCollection",
+        "title": "Zovo Pro: Audit API collection security"
+      },
+      {
+        "command": "zovoPostbruno.zovoPro.diffApiCollections",
+        "title": "Zovo Pro: Compare two API collections"
+      },
+      {
+        "command": "zovoPostbruno.zovoPro.exportApiInventory",
+        "title": "Zovo Pro: Export API inventory and cURL"
+      },
+      {
+        "command": "zovoPostbruno.zovoTitle.auditApiCollection",
+        "title": "Zovo Pro: Audit API collection security"
+      },
+      {
+        "command": "zovoPostbruno.zovoTitle.diffApiCollections",
+        "title": "Zovo Pro: Compare two API collections"
+      },
+      {
+        "command": "zovoPostbruno.zovoTitle.exportApiInventory",
+        "title": "Zovo Pro: Export API inventory and cURL"
+      },
+      {
+        "command": "zovoPostbruno.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPostbruno.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPostbruno.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPostbruno.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPostbruno.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPostbruno.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPostbruno.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPostbruno.zovoTitle.auditApiCollection",
+          "when": "activeCustomEditorId == 'zovo-postbruno.viewer' && config.zovoPostbruno.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPostbruno.zovoTitle.diffApiCollections",
+          "when": "activeCustomEditorId == 'zovo-postbruno.viewer' && config.zovoPostbruno.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPostbruno.zovoTitle.exportApiInventory",
+          "when": "activeCustomEditorId == 'zovo-postbruno.viewer' && config.zovoPostbruno.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPostbruno.openWith",
+          "when": "resourceFilename =~ /(\\.postman_(collection|environment)\\.json|^bruno\\.json$|\\.bru$|^insomnia.*\\.json$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPostbruno.zovoPro.auditApiCollection",
+          "when": "resourceFilename =~ /(\\.postman_(collection|environment)\\.json|^bruno\\.json$|\\.bru$|^insomnia.*\\.json$)/i && !explorerResourceIsFolder && config.zovoPostbruno.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPostbruno.zovoPro.diffApiCollections",
+          "when": "resourceFilename =~ /(\\.postman_(collection|environment)\\.json|^bruno\\.json$|\\.bru$|^insomnia.*\\.json$)/i && !explorerResourceIsFolder && config.zovoPostbruno.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPostbruno.zovoPro.exportApiInventory",
+          "when": "resourceFilename =~ /(\\.postman_(collection|environment)\\.json|^bruno\\.json$|\\.bru$|^insomnia.*\\.json$)/i && !explorerResourceIsFolder && config.zovoPostbruno.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPostbruno.auditApiCollection", "when": "config.zovoPostbruno.showProTools" },
+        { "command": "zovoPostbruno.diffApiCollections", "when": "config.zovoPostbruno.showProTools" },
+        { "command": "zovoPostbruno.exportApiInventory", "when": "config.zovoPostbruno.showProTools" },
+        { "command": "zovoPostbruno.zovoPro.auditApiCollection", "when": "false" },
+        { "command": "zovoPostbruno.zovoPro.diffApiCollections", "when": "false" },
+        { "command": "zovoPostbruno.zovoPro.exportApiInventory", "when": "false" },
+        { "command": "zovoPostbruno.zovoTitle.auditApiCollection", "when": "false" },
+        { "command": "zovoPostbruno.zovoTitle.diffApiCollections", "when": "false" },
+        { "command": "zovoPostbruno.zovoTitle.exportApiInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Postman & Bruno Collection",
+      "properties": {
+        "zovoPostbruno.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Postman, Bruno and Insomnia files up to this size open in Postman & Bruno Collection."
+        },
+        "zovoPostbruno.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed API endpoints, variables and findings shown on one page."
+        },
+        "zovoPostbruno.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (collection audit, collection diff and inventory/cURL export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPostbruno.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 API collection files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPostbruno.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.postbruno.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPostbruno.start",
+        "title": "Get started with Postman & Bruno Collection",
+        "description": "Inspect Postman collections, Postman environments, Bruno .bru requests and bruno.json files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an API collection file",
+            "description": "Click any .postman_collection.json, .postman_environment.json, .bru, bruno.json or insomnia*.json file in the Explorer, or run Open in Postman & Bruno Collection.\n[Open the sample Postman collection](command:zovoPostbruno.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Postman collection open in the inspector showing endpoints, HTTP methods, auth coverage, environment variables and secret hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPostbruno.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

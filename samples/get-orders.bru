@@ -1,0 +1,19 @@
+meta {
+  name: Get Orders
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.acme.example/v1/orders
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+}

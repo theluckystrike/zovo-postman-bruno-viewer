@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "Acme Payments API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api.acme.example" },
+    { "key": "adminApiKey", "value": "sk-live1234567890abcdefghij" }
+  ],
+  "item": [
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{accessToken}}" }]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/orders?limit=25"
+            },
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ]
+          }
+        },
+        {
+          "name": "Create Refund",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://payments.internal.acme.local/v1/refunds?api_key=live_secret_987654321"
+            },
+            "header": [
+              { "key": "Authorization", "value": "Bearer sk-prod99998888777766665555" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"amount\": 1900}" }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": ["process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
